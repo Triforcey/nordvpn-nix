@@ -81,8 +81,17 @@ if [ "${latest_version}" = "${current_version}" ] || [ "${newest}" != "${latest_
 fi
 
 # The GUI package shares the CLI's version (it Depends on nordvpn (>= ver)).
-cli_url="${CLI_MIRROR}/nordvpn_${latest_version}_amd64.deb"
-gui_url="${GUI_MIRROR}/nordvpn-gui_${latest_version}_amd64.deb"
+# Every architecture the flake supports, mapped to NordVPN's Debian arch names.
+# The GUI package shares the CLI's version (it Depends on nordvpn (>= ver)).
+declare -A CLI_URLS GUI_URLS CLI_HASHES GUI_HASHES
+systems=("x86_64-linux:amd64" "aarch64-linux:arm64")
+
+for entry in "${systems[@]}"; do
+  system="${entry%%:*}"
+  arch="${entry##*:}"
+  CLI_URLS["${system}"]="${CLI_MIRROR}/nordvpn_${latest_version}_${arch}.deb"
+  GUI_URLS["${system}"]="${GUI_MIRROR}/nordvpn-gui_${latest_version}_${arch}.deb"
+done
 
 prefetch() {
   local url="$1" h
@@ -95,22 +104,36 @@ prefetch() {
   echo "${h}"
 }
 
-cli_hash="$(prefetch "${cli_url}")"
-echo "New CLI hash: ${cli_hash}"
-gui_hash="$(prefetch "${gui_url}")"
-echo "New GUI hash: ${gui_hash}"
+# Prefetch every artifact BEFORE writing anything: a failed or missing
+# architecture aborts the update instead of leaving source.json half-updated.
+for system in "${!CLI_URLS[@]}"; do
+  CLI_HASHES["${system}"]="$(prefetch "${CLI_URLS[${system}]}")"
+  echo "New CLI hash (${system}): ${CLI_HASHES[${system}]}"
+  GUI_HASHES["${system}"]="$(prefetch "${GUI_URLS[${system}]}")"
+  echo "New GUI hash (${system}): ${GUI_HASHES[${system}]}"
+done
 
 tmp="$(mktemp)"
 jq -n \
   --arg version "${latest_version}" \
-  --arg cli_url "${cli_url}" \
-  --arg cli_hash "${cli_hash}" \
-  --arg gui_url "${gui_url}" \
-  --arg gui_hash "${gui_hash}" \
+  --arg cli_x86_64_linux_url "${CLI_URLS[x86_64-linux]}" \
+  --arg cli_x86_64_linux_hash "${CLI_HASHES[x86_64-linux]}" \
+  --arg cli_aarch64_linux_url "${CLI_URLS[aarch64-linux]}" \
+  --arg cli_aarch64_linux_hash "${CLI_HASHES[aarch64-linux]}" \
+  --arg gui_x86_64_linux_url "${GUI_URLS[x86_64-linux]}" \
+  --arg gui_x86_64_linux_hash "${GUI_HASHES[x86_64-linux]}" \
+  --arg gui_aarch64_linux_url "${GUI_URLS[aarch64-linux]}" \
+  --arg gui_aarch64_linux_hash "${GUI_HASHES[aarch64-linux]}" \
   '{
     version: $version,
-    cli: { url: $cli_url, hash: $cli_hash },
-    gui: { url: $gui_url, hash: $gui_hash }
+    cli: {
+      "x86_64-linux": { url: $cli_x86_64_linux_url, hash: $cli_x86_64_linux_hash },
+      "aarch64-linux": { url: $cli_aarch64_linux_url, hash: $cli_aarch64_linux_hash }
+    },
+    gui: {
+      "x86_64-linux": { url: $gui_x86_64_linux_url, hash: $gui_x86_64_linux_hash },
+      "aarch64-linux": { url: $gui_aarch64_linux_url, hash: $gui_aarch64_linux_hash }
+    }
   }' >"${tmp}"
 mv "${tmp}" "${SOURCE_JSON}"
 
