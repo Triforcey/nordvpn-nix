@@ -1,23 +1,23 @@
 {
-  "version": "6.1.1",
+  "version": "6.2.0",
   "cli": {
     "x86_64-linux": {
-      "url": "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.1.1_amd64.deb",
-      "hash": "sha256-ZzV4L4Tts3b97gFFCmQW3Zo81WRcQyB9QkQu/EpcBN4="
+      "url": "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.2.0_amd64.deb",
+      "hash": "sha256-U5H98Q/l/PQEThI3nJ3Op4VlhclShByvafF6YpK9GJk="
     },
     "aarch64-linux": {
-      "url": "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.1.1_arm64.deb",
-      "hash": "sha256-bMOhZFYtBbuP/V6M82a+ZSgHNsnd0fr/PDXovggOAvY="
+      "url": "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_6.2.0_arm64.deb",
+      "hash": "sha256-pIRrRZI92lFjuC/8NLpykWBNEuNNtehm0WapeRvNols="
     }
   },
   "gui": {
     "x86_64-linux": {
-      "url": "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn-gui/nordvpn-gui_6.1.1_amd64.deb",
-      "hash": "sha256-9k/+N85IPA9xe4tWWCXM4tfjUIhcW4RwoGQa6T0lzQE="
+      "url": "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn-gui/nordvpn-gui_6.2.0_amd64.deb",
+      "hash": "sha256-QXDE/e+RVFNpU+1aCBpcJXQOoqrJ4puZ8ZEn66uck3s="
     },
     "aarch64-linux": {
-      "url": "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn-gui/nordvpn-gui_6.1.1_arm64.deb",
-      "hash": "sha256-om9IL/TgtLL3HMd0donskdOJ78muioLwOa5rAWP5wQE="
+      "url": "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn-gui/nordvpn-gui_6.2.0_arm64.deb",
+      "hash": "sha256-pslpPlGajM50Kg2Wz4rONTzo/l0xj/5Nbouo4+kTZeI="
     }
   }
 }
